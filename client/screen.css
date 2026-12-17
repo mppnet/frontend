@@ -563,7 +563,38 @@ input[type="range"]:hover {
   position: absolute;
   right: 0;
   top: 0;
-  background: #777 url(/arrow.png) no-repeat center 0;
+  background: #777;
+}
+
+#room .expand::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+
+  background: url(/arrow.png) no-repeat center 0;
+  /*
+  transition: transform .5s ease;
+  -webkit-transition: transform .5s ease;
+  -moz-transition: transform .5s ease;
+  -o-transition: transform .5s ease;
+  should we use an animation? :3 */
+}
+
+body:has(#room .more[style*="display: block"]) #room .expand::before {
+  /* use rotateX for horizontal symmetry */
+  /* compatibility note:
+        every browser that supports CSS `calc()` (used in the CSS)
+        supports `rotateX()`, since `rotateX()` has existed before `calc()`,
+        so the usage of `rotateX()` is safe here
+  */
+  transform: rotateX(180deg);
+  -webkit-transform: rotateX(180deg);
+  -moz-transform: rotateX(180deg);
+  -o-transform: rotateX(180deg);
 }
 
 #room .more {
